@@ -120,9 +120,19 @@ namespace Color
 		return pow(abs(color), 2.2);
 	}
 
+	float3 SrgbToLinearSigned(float3 color)
+	{
+		return sign(color) * pow(abs(color), 2.2);
+	}
+
 	float3 LinearToSrgb(float3 color)
 	{
 		return pow(abs(color), 1.0 / 2.2);
+	}
+
+	float3 LinearToSrgbSigned(float3 color)
+	{
+		return sign(color) * pow(abs(color), 1.0 / 2.2);
 	}
 
 #if defined(PSHADER) || defined(CSHADER) || defined(COMPUTESHADER)
